@@ -1,0 +1,7 @@
+Name: Nitish Gautam
+College: IIIT Vadodara
+Roll Number: 202504521088
+Branch: B.S. Artificial Intelligence & Machine Learning
+Year(1st/2nd/3rd/4th/Dropout): 2nd
+GitHub Username: nitishgautam48
+One Survival Tip for Your Campus: Don't leave lab assignments for the last night, and push your code to GitHub regularly.
