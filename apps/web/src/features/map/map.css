@@ -1,0 +1,284 @@
+/* Keep Leaflet's internal panes (z-index 400–1000) below the sticky navbar (z-30) and mobile bar. */
+.map-frame {
+  overflow: hidden;
+}
+
+.campus-map {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(22rem, 56dvh, 36rem);
+  background-color: var(--surface);
+}
+
+.campus-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background-color: var(--surface);
+  font-family: var(--font-body);
+}
+
+/* Darken ONLY the tile pane in Night mode so markers, popups and controls stay crisp and un-inverted. */
+[data-theme='night'] .campus-map .leaflet-container .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.94) contrast(0.92) saturate(0.84);
+}
+
+/* Quick-jump navigation pills */
+.map-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border: 3px solid var(--pixel);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.65rem;
+  line-height: 1.4;
+  cursor: pointer;
+  box-shadow: 3px 3px var(--shadow);
+  transition:
+    background-color 120ms ease,
+    translate 80ms ease;
+}
+
+.map-pill:hover {
+  box-shadow: 3px 3px var(--pixel);
+}
+
+.map-pill:active {
+  translate: 2px 2px;
+  box-shadow: 1px 1px var(--pixel);
+}
+
+.map-pill:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.map-pill[aria-pressed='true'] {
+  background: var(--sunlight);
+  color: var(--on-sunlight);
+  border-color: var(--on-sunlight);
+  box-shadow: 3px 3px var(--on-sunlight);
+}
+
+/* Custom L.divIcon category pins */
+.campus-marker {
+  background: transparent;
+  border: none;
+}
+
+.campus-marker:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.campus-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 34px;
+  height: 42px;
+  filter: drop-shadow(2px 2px 0 rgb(17 20 35 / 45%));
+}
+
+.campus-pin-body {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  background-color: var(--pin-color, var(--sunlight));
+  color: #202435;
+  border: 3px solid #242539;
+  box-shadow: inset -2px -2px 0 rgb(0 0 0 / 16%);
+}
+
+.campus-pin-tip {
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #242539;
+}
+
+.campus-marker:hover .campus-pin {
+  translate: 0 -2px;
+}
+
+/* Retro popup styling (nested under .leaflet-container to beat lazy-loaded leaflet.css order) */
+.campus-map .leaflet-container .campus-popup .leaflet-popup-content-wrapper {
+  background: var(--card);
+  color: var(--ink);
+  border: 3px solid var(--pixel);
+  border-radius: 0;
+  box-shadow: 4px 4px var(--shadow);
+  padding: 0;
+}
+
+.campus-map .leaflet-container .campus-popup .leaflet-popup-content {
+  margin: 0.75rem 0.85rem;
+  font-family: var(--font-body);
+  line-height: 1.35;
+}
+
+.campus-map .leaflet-container .campus-popup .leaflet-popup-content p {
+  margin: 0;
+}
+
+.campus-map .leaflet-container .campus-popup .leaflet-popup-tip {
+  background: var(--card);
+  border: 3px solid var(--pixel);
+  box-shadow: none;
+}
+
+.campus-map .leaflet-container .campus-popup a.leaflet-popup-close-button {
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.campus-map .leaflet-container .campus-popup a.leaflet-popup-close-button:hover {
+  color: var(--closed-red);
+}
+
+.campus-map .leaflet-container .campus-popup a.leaflet-popup-close-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.campus-popup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.campus-popup-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  padding-right: 1.35rem;
+  font-size: 0.75rem;
+}
+
+.campus-popup-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.campus-popup-price {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.campus-popup-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 38px;
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--sunlight);
+  color: var(--on-sunlight);
+  border: 2px solid var(--on-sunlight);
+  box-shadow: 2px 2px var(--on-sunlight);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.campus-popup-action:hover {
+  filter: brightness(0.96);
+}
+
+.campus-popup-action:active {
+  translate: 1px 1px;
+  box-shadow: 1px 1px var(--on-sunlight);
+}
+
+.campus-popup-action:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Zoom & attribution controls (higher specificity beats lazy-loaded leaflet.css) */
+.campus-map .leaflet-container .leaflet-control-zoom {
+  border: 3px solid var(--pixel);
+  border-radius: 0;
+  box-shadow: 3px 3px var(--shadow);
+}
+
+.campus-map .leaflet-container .leaflet-control-zoom a {
+  width: 34px;
+  height: 34px;
+  line-height: 31px;
+  background-color: var(--card);
+  color: var(--ink);
+  border-radius: 0;
+  border-bottom-color: var(--pixel);
+  font-weight: 700;
+}
+
+.campus-map .leaflet-container .leaflet-control-zoom a:last-child {
+  border-bottom: none;
+}
+
+.campus-map .leaflet-container .leaflet-control-zoom a:hover,
+.campus-map .leaflet-container .leaflet-control-zoom a:focus-visible {
+  background-color: var(--sunlight);
+  color: var(--on-sunlight);
+}
+
+.campus-map .leaflet-container .leaflet-control-zoom a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.campus-map .leaflet-container .leaflet-control-attribution {
+  background-color: color-mix(in srgb, var(--card) 94%, transparent);
+  color: var(--ink);
+  border-top: 2px solid var(--pixel);
+  border-left: 2px solid var(--pixel);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  padding: 2px 7px;
+}
+
+.campus-map .leaflet-container .leaflet-control-attribution a {
+  color: var(--focus);
+  text-decoration: underline;
+}
+
+/* Keep popups legible above zoom controls on narrow screens */
+.campus-map .leaflet-container .leaflet-popup-pane {
+  z-index: 950;
+}
+
+@media (width < 48rem) {
+  .campus-map {
+    height: clamp(22rem, 56dvh, 30rem);
+  }
+
+  .map-pill {
+    font-size: 0.58rem;
+    padding: 0.5rem 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus-marker:hover .campus-pin {
+    translate: none;
+  }
+}
