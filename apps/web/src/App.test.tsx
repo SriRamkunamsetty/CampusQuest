@@ -1,5 +1,21 @@
+import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// Leaflet touches `window` at module load time, so stub it in this Node-based shell test.
+vi.mock('leaflet', () => ({
+  default: {
+    divIcon: (options: unknown) => options,
+  },
+}));
+
+vi.mock('react-leaflet', () => ({
+  MapContainer: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+  TileLayer: () => null,
+  Marker: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+  Popup: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+}));
+
 import App from './App';
 
 describe('App shell and 5-tab routing', () => {
