@@ -1,0 +1,230 @@
+/* Shared retro form component styles aligned with theme.css day/night tokens. */
+
+.retro-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.retro-field__label {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.retro-field__control {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  background-color: var(--card);
+  color: var(--ink);
+  border: 3px solid var(--pixel);
+  box-shadow: 3px 3px var(--shadow);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.retro-field__control::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.retro-field__control:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--card) 92%, var(--sunlight));
+}
+
+.retro-field__control:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--focus);
+}
+
+.retro-field__control[aria-invalid='true'] {
+  border-color: var(--closed-red);
+}
+
+.retro-field__control:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background-color: var(--surface);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.retro-field__textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.retro-field__helper {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.retro-field__error {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--closed-red);
+}
+
+/* TagSelector */
+.retro-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.retro-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  max-width: 100%;
+  padding: 0.35rem 0.7rem;
+  background-color: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--pixel);
+  box-shadow: 2px 2px var(--shadow);
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  line-height: 1.45;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.retro-tag:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--card) 82%, var(--sunlight));
+}
+
+.retro-tag:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.retro-tag[aria-pressed='true'] {
+  background-color: var(--sunlight);
+  color: var(--on-sunlight);
+  border-color: var(--on-sunlight);
+  box-shadow: 2px 2px var(--on-sunlight);
+}
+
+.retro-tag:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  background-color: var(--surface);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+/* TimePicker */
+.retro-timepicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  background-color: var(--card);
+  border: 3px solid var(--pixel);
+  box-shadow: 3px 3px var(--shadow);
+  min-width: 0;
+  width: 100%;
+}
+
+.retro-timepicker[data-invalid='true'] {
+  border-color: var(--closed-red);
+}
+
+.retro-timepicker[data-disabled='true'] {
+  opacity: 0.6;
+  background-color: var(--surface);
+  box-shadow: none;
+}
+
+.retro-timepicker__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.retro-timepicker__segment {
+  width: 3.1rem;
+  min-height: 36px;
+  padding: 0.25rem 0.35rem;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--pixel);
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.retro-timepicker__segment:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--focus);
+}
+
+.retro-timepicker__segment:disabled {
+  cursor: not-allowed;
+  color: var(--muted);
+}
+
+.retro-timepicker__colon {
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
+  color: var(--ink);
+  user-select: none;
+}
+
+.retro-timepicker__clear {
+  margin-inline-start: auto;
+  min-height: 32px;
+  padding: 0.25rem 0.55rem;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--pixel);
+  font-family: var(--font-pixel);
+  font-size: 0.58rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.retro-timepicker__clear:hover:not(:disabled) {
+  background-color: var(--closed-red);
+  color: var(--card);
+}
+
+.retro-timepicker__clear:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.retro-timepicker__clear:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (width < 26rem) {
+  .retro-field__label {
+    font-size: 0.625rem;
+  }
+
+  .retro-timepicker__clear {
+    margin-inline-start: 0;
+  }
+}
