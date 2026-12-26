@@ -276,3 +276,55 @@ describe('getNextStatusChange (IST UTC+5:30)', () => {
     expect(getNextStatusChange(hours, new Date(isoUtc))).toBe(expected);
   });
 });
+
+describe('hours engine defensive edge cases', () => {
+  it('treats null and undefined placeHours as closed', () => {
+    const sample = new Date('2026-12-21T06:30:00Z');
+    expect(isOpenAt(null, sample)).toBe(false);
+    expect(isOpenAt(undefined, sample)).toBe(false);
+    expect(getNextStatusChange(null, sample)).toBeNull();
+    expect(getNextStatusChange(undefined, sample)).toBeNull();
+  });
+
+  it('matches Date, ISO string, and numeric epoch inputs identically', () => {
+    const iso = '2026-12-21T03:30:00Z';
+    const dateObj = new Date(iso);
+    const epochMs = dateObj.getTime();
+
+    expect(isOpenAt(daytimeStall, iso)).toBe(isOpenAt(daytimeStall, dateObj));
+    expect(isOpenAt(daytimeStall, epochMs)).toBe(isOpenAt(daytimeStall, dateObj));
+    expect(getNextStatusChange(daytimeStall, iso)).toBe(getNextStatusChange(daytimeStall, dateObj));
+    expect(getNextStatusChange(daytimeStall, epochMs)).toBe(
+      getNextStatusChange(daytimeStall, dateObj),
+    );
+  });
+
+  it.each([
+    ['invalid Date instance', new Date('invalid')],
+    ['malformed ISO string', 'not-a-date'],
+    ['NaN epoch timestamp', Number.NaN],
+  ])('throws RangeError for %s', (_label, badDate) => {
+    expect(() => isOpenAt(daytimeStall, badDate)).toThrow(RangeError);
+    expect(() => getNextStatusChange(daytimeStall, badDate)).toThrow(RangeError);
+  });
+
+  it.each([
+    ['hour >= 24', { dayOfWeek: 1, openTime: '25:00', closeTime: '23:00' }],
+    ['single-digit hour', { dayOfWeek: 1, openTime: '9:00', closeTime: '17:00' }],
+    ['empty string time', { dayOfWeek: 1, openTime: '', closeTime: '17:00' }],
+    ['negative dayOfWeek', { dayOfWeek: -1, openTime: '09:00', closeTime: '17:00' }],
+    ['dayOfWeek > 6', { dayOfWeek: 7, openTime: '09:00', closeTime: '17:00' }],
+    ['fractional dayOfWeek', { dayOfWeek: 1.5, openTime: '09:00', closeTime: '17:00' }],
+  ])('throws RangeError for malformed row (%s)', (_label, badRow) => {
+    const sample = new Date('2026-12-21T06:30:00Z');
+    expect(() => isOpenAt([badRow], sample)).toThrow(RangeError);
+    expect(() => getNextStatusChange([badRow], sample)).toThrow(RangeError);
+  });
+
+  it('safely ignores a non-closed row with equal openTime and closeTime', () => {
+    const zeroLength: PlaceHours = [{ dayOfWeek: 1, openTime: '09:00', closeTime: '09:00' }];
+    const sample = new Date('2026-12-21T03:30:00Z');
+    expect(isOpenAt(zeroLength, sample)).toBe(false);
+    expect(getNextStatusChange(zeroLength, sample)).toBeNull();
+  });
+});

@@ -192,23 +192,33 @@ export const mockPlaces: Place[] = [
 ];
 
 export function formatPriceRange(place: Place): string {
-  if (!place.items.length) {
-    return place.avgCostForTwo === 0 ? 'Free' : `₹${place.avgCostForTwo} for two`;
+  const prices = place.items
+    .map((item) => item.priceInr)
+    .filter((price) => Number.isFinite(price) && price >= 0);
+
+  if (!prices.length) {
+    if (!Number.isFinite(place.avgCostForTwo) || place.avgCostForTwo <= 0) {
+      return 'Free';
+    }
+    return `₹${place.avgCostForTwo} for two`;
   }
 
-  const prices = place.items.map((item) => item.priceInr);
   const low = Math.min(...prices);
   const high = Math.max(...prices);
+  if (low === 0 && high === 0) return 'Free';
   return low === high ? `₹${low}` : `₹${low}–₹${high}`;
 }
 
 // Local mode shows a sample evening, not live opening hours.
 const sampleTime = { day: 1, time: '21:30' };
 export const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const TIME_24H_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
 export function formatTime(time: string) {
-  const hour = Number(time.slice(0, 2));
-  return `${hour % 12 || 12}${time.slice(2)} ${hour < 12 ? 'AM' : 'PM'}`;
+  const match = TIME_24H_PATTERN.exec(time);
+  if (!match) return time;
+  const hour = Number(match[1]);
+  return `${hour % 12 || 12}:${match[2]} ${hour < 12 ? 'AM' : 'PM'}`;
 }
 
 export const sampleTimeLabel = `Sample · ${days[sampleTime.day]}, ${formatTime(sampleTime.time)} IST`;
